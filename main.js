@@ -2,7 +2,7 @@
   "use strict";
 
   const CONFIG = {
-    contract: "TBA",
+    contract: "0xb18c87c0b9a121990b54b37a7ea8bf937c471cf2",
   };
 
   const header = document.getElementById("header");
@@ -10,11 +10,10 @@
   const navToggle = document.getElementById("navToggle");
   const contractEl = document.getElementById("contractAddress");
   const copyBtn = document.getElementById("copyCa");
-  const jacketStage = document.getElementById("jacketStage");
   const canvas = document.getElementById("fxCanvas");
 
   if (contractEl) {
-    contractEl.textContent = CONFIG.contract || "TBA";
+    contractEl.textContent = CONFIG.contract || "0xb18c87c0b9a121990b54b37a7ea8bf937c471cf2";
   }
 
   const onScrollHeader = () => {
@@ -97,19 +96,6 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  if (jacketStage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const max = 10;
-    jacketStage.addEventListener("pointermove", (e) => {
-      const rect = jacketStage.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      jacketStage.style.transform = `rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
-    });
-    jacketStage.addEventListener("pointerleave", () => {
-      jacketStage.style.transform = "rotateX(0deg) rotateY(0deg)";
-    });
-  }
-
   if (canvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ctx = canvas.getContext("2d");
     let width = 0;
@@ -120,21 +106,21 @@
     const resize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = Math.min(70, Math.floor((width * height) / 22000));
+      const count = Math.min(64, Math.floor((width * height) / 24000));
       particles = Array.from({ length: count }, () => spawn(true));
     };
 
     const spawn = (randomY = false) => {
-      const ice = Math.random() > 0.55;
+      const soft = Math.random() > 0.45;
       return {
         x: Math.random() * width,
         y: randomY ? Math.random() * height : height + Math.random() * 40,
-        r: Math.random() * 1.6 + 0.3,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: -Math.random() * 0.45 - 0.1,
-        a: Math.random() * 0.28 + 0.06,
+        r: Math.random() * 1.7 + 0.35,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: -Math.random() * 0.4 - 0.08,
+        a: Math.random() * 0.26 + 0.05,
         life: Math.random() * 1,
-        color: ice ? "47, 74, 102" : "225, 29, 46",
+        color: soft ? "132, 192, 180" : "62, 109, 105",
       };
     };
 
@@ -167,21 +153,5 @@
         raf = requestAnimationFrame(tick);
       }
     });
-  }
-
-  const beams = document.querySelector(".hero-beams");
-  if (beams && window.matchMedia("(pointer: fine)").matches) {
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        const x = (e.clientX / window.innerWidth) * 100;
-        const y = (e.clientY / window.innerHeight) * 100;
-        beams.style.background = `
-          conic-gradient(from 210deg at ${70 + x * 0.08}% ${15 + y * 0.05}%, transparent 0deg, rgba(126,182,217,0.28) 18deg, transparent 42deg),
-          linear-gradient(115deg, transparent 55%, rgba(225,29,46,0.1) 70%, transparent 85%)
-        `;
-      },
-      { passive: true }
-    );
   }
 })();
