@@ -767,7 +767,7 @@ ol {
   opacity: 1;
 }
 
-/* Watch */
+/* Mural */
 .watch {
   background:
     radial-gradient(800px 420px at 50% 0%, rgba(92, 140, 138, 0.14), transparent 60%),
@@ -779,14 +779,22 @@ ol {
   margin: 0 auto;
 }
 
-.video-frame {
+.mural-card {
+  display: block;
   border: 1.5px solid rgba(36, 84, 72, 0.22);
   background: #142824;
   overflow: hidden;
   box-shadow: 0 28px 70px rgba(26, 61, 56, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.video-chrome-bar {
+.mural-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(132, 192, 180, 0.45);
+  box-shadow: 0 32px 72px rgba(26, 61, 56, 0.24);
+}
+
+.mural-card-bar {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -800,7 +808,7 @@ ol {
   text-transform: uppercase;
 }
 
-.video-chrome-bar .pulse {
+.mural-card-bar .pulse {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -815,13 +823,13 @@ ol {
   100% { box-shadow: 0 0 0 0 rgba(132, 192, 180, 0); }
 }
 
-.video-chrome-bar span:nth-child(2) {
+.mural-card-bar > span:nth-child(2) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.video-chrome-bar a {
+.mural-open {
   margin-left: auto;
   flex-shrink: 0;
   color: #eef6f3;
@@ -829,28 +837,75 @@ ol {
   background: rgba(238, 246, 243, 0.1);
   padding: 0.3rem 0.65rem;
   font-weight: 700;
-  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.video-chrome-bar a:hover {
+.mural-card:hover .mural-open {
   border-color: #eef6f3;
   background: rgba(238, 246, 243, 0.2);
 }
 
-.video-embed {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
+.mural-card-body {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 280px;
 }
 
-.video-embed iframe {
-  position: absolute;
-  inset: 0;
+.mural-card-art {
   width: 100%;
   height: 100%;
-  border: 0;
-  display: block;
+  min-height: 280px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mural-card-copy {
+  padding: 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  background: linear-gradient(180deg, #1a3d38, #142824);
+  color: #eef6f3;
+}
+
+.mural-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mint-soft);
+}
+
+.mural-card-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  line-height: 1.15;
+  font-weight: 650;
+}
+
+.mural-card-copy p {
+  color: rgba(238, 246, 243, 0.78);
+  font-size: 0.95rem;
+}
+
+.mural-cta {
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.inline-link {
+  color: var(--teal);
+  border-bottom: 1px solid rgba(62, 109, 105, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.inline-link:hover {
+  color: var(--forest);
+  border-bottom-color: var(--forest);
 }
 
 /* Join */
@@ -1092,8 +1147,16 @@ ol {
     max-width: 42vw;
   }
 
+  .mural-card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .mural-card-bar > span:nth-child(2) {
+    max-width: 42vw;
+  }
+
   .hero-title {
-    font-size: clamp(3rem, 14vw, 4.2rem);
+    font-size: clamp(2.2rem, 11vw, 3.6rem);
   }
 }
 
